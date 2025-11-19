@@ -3,13 +3,14 @@ import langs from 'langs';
 import colors from 'colors';
 
 const langCode = franc(process.argv[2]);
-const language = langs.where('3', langCode);
 
 if (langCode === "und") {
     console.log(colors.red("I did not understand the language you typed."));
 } else {
+    const language = langs.where('3', langCode);
+
     if (!language) {
-        console.log(colors.yellow("I did not understand the language you typed."));
+        console.log(colors.yellow(`I could not find a name for code: ${langCode}`));
     } else {
         console.log(language.name.green);
     }
